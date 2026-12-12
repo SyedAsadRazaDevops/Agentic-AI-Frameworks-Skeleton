@@ -1,19 +1,45 @@
-# GDG Cloud Lahore
+# Agentic AI Frameworks Skeleton
 
-Welcome to the GitHub page of GDG Cloud Lahore! Our community is dedicated to sharing knowledge and resources related to Google Cloud Platform. Whether you're a seasoned cloud expert or just starting out, we have something for everyone.
+> ⭐ **If this helps you, please star the repo.** It helps more developers find it.
 
-## Features
+A reusable GitHub template that turns any repo into a team of AI agents for
+Google Antigravity, Antigravity CLI and Gemini CLI. From the talk
+"Build Your Own Agentic AI Framework" at DevFest 2026, GDG Peshawar.
 
-We offer a range of resources and initiatives to help you grow your skills and network:
+## Structure
 
-1. **Blogs**: Dive into articles written by cloud enthusiasts and experts. Our blogs cover a wide range of topics, from beginner guides to advanced techniques.
+```
+AGENTS.md              # rules every agent follows (read first)
+.agents/agents/        # specialist personas: auditor, qa-tester, security-tester, market-advisor
+.agents/skills/        # one folder per skill, each with SKILL.md
+.agents/workflows/     # slash commands that chain agents, e.g. /ship-feature
+.agents/rules/         # detailed rules referenced from AGENTS.md
+.gemini/settings.json  # hooks and MCP servers
+hooks/                 # guardrail scripts run before/after tool calls
+plugins/               # notes and configs for plugins / MCP servers
+history/               # one Markdown log per agent run (committed to Git)
+templates/             # history log template
+```
 
-2. **MindMaps**: Explore visual guides that simplify complex cloud concepts. Perfect for visual learners and those looking to reinforce their understanding.
+## Quick start
 
-3. **[Mentorship](#Mentorship)**: Get personalized guidance from experienced cloud professionals. Our mentorship program is designed to help you navigate your learning journey effectively.
+1. Click **Use this template** on GitHub (or clone it) for each new product.
+2. Edit the Project section in `AGENTS.md`.
+3. `chmod +x hooks/*.sh`
+4. Open the folder in Antigravity, or run the Antigravity / Gemini CLI in it.
+5. Try it: ask the agent to `cat .env` and watch `hooks/block-secrets.sh` deny it.
+6. Run `/ship-feature "add a coupon code"` and read the new file in `history/`.
 
-4. **Gemini Pro**: Our exclusive program offering advanced learning materials, webinars, and workshops. Tailored for those looking to deepen their expertise in Google Cloud Platform.
+Hook and folder names follow the Gemini CLI and Antigravity docs at the time of
+writing. Check the current docs if your tool version expects different paths.
 
-### Mentorship
+## The idea in one line
 
-At GDG Cloud Lahore, we believe in the power of community-driven learning. Our mentorship program connects cloud experts with enthusiasts who are keen to start their journey with the Google Cloud Platform. You can add your details from here : [Issue](https://github.com/GDGCloudLahore/gdgcloudlahore/issues/new/choose)
+Rules ask, hooks check, and the sandbox protects. Put context in `AGENTS.md`,
+roles in `.agents/agents/`, know-how in `.agents/skills/`, guardrails in `hooks/`
+and memory in `history/`, all versioned in Git.
+
+## Author
+
+Syed Asad Raza, Google Developer Expert (AI & Cloud), Senior DevOps Engineer at TKXEL,
+Organizer GDG Cloud Lahore. [LinkedIn](https://www.linkedin.com/in/syedasadrazadevops/)
